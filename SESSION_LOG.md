@@ -2,6 +2,47 @@
 
 This log records verified implementation and repository outcomes. It is intentionally concise; architecture rationale belongs in `DECISIONS.md`, while the current snapshot belongs in `CURRENT_STATE.md`.
 
+## 2026-11-09 — Phase 1A Step 6 regression tests completed, verified, committed and pushed
+
+### Scope
+
+Add regression coverage for structured tool diagnostics, five execution statuses, counter accounting, early returns, conversation compatibility and internal diagnostic privacy.
+
+### Implementation
+
+- Expanded `tests/tool_agent_tests.cpp` coverage for all five statuses and their diagnostic metadata.
+- Verified counter equations and early-return accounting.
+- Added malformed-request and agent-level rejection metadata assertions.
+- Added conversation compatibility coverage for safe public error messages.
+- Added a privacy regression test proving internal `diagnosticDetails` do not enter conversation history or model-facing tool messages.
+
+### Changed files
+
+- `tests/tool_agent_tests.cpp`
+- `tests/tool_agent_conversation_tests.cpp`
+
+### Verification evidence
+
+- Release build after final test changes — successful.
+- Focused ToolAgent and conversation tests — 2/2 passed.
+- Full CTest suite — 12/12 passed.
+- `git diff --check` — passed.
+- No fresh clean Release integration verification or live runtime smoke test was performed specifically for Step 6.
+
+### Repository state
+
+- Commit: `8cf2ebd` — `test: cover structured tool diagnostics and privacy`.
+- Pushed to `feat/phase-1a-diagnostics-compatibility` on 9 November 2026.
+- Not yet merged into `main`; no PR merge is claimed.
+
+### Current work item
+
+**Phase 1A — Step 7: Integration verification.**
+
+Perform a clean Release verification, run the complete CTest suite, perform appropriate manual runtime checks, verify repository state and finalize project documentation.
+
+Timeout enforcement, cancellation propagation and Phase 1B permission controls remain out of scope.
+
 ## 2026-11-09 — Phase 1A Step 5 implemented, verified, committed and pushed
 
 ### Scope

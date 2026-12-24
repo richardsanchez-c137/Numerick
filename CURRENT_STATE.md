@@ -3,7 +3,7 @@
 **Verified snapshot:** 9 November 2026<br>
 **Repository:** https://github.com/richardsanchez-c137/Numerick<br>
 **Project version:** `1.2.0`<br>
-**Feature milestone:** Phase 1A — Steps 1–4 merged; Step 5 diagnostics implemented and pushed; Step 6 regression tests current<br>
+**Feature milestone:** Phase 1A — Steps 1–4 merged; Steps 5–6 implemented, tested and pushed; Step 7 integration verification current<br>
 **Primary platform:** Windows<br>
 **Core language/build:** Existing C++17 core / CMake; component languages selected by technical fit (DEC-009)<br>
 **Status authority:** This file records observed repository, build, test and manual-run evidence. Planned capabilities are not described as implemented.
@@ -29,8 +29,10 @@
 | Implementation branch base | `20aeabc` |
 | Step 5 implementation commit | `8d3a206` — `feat: add structured tool execution diagnostics` |
 | Step 5 remote status | Pushed to the feature branch on 9 November 2026; not yet PR-merged |
+| Step 6 regression-test commit | `8cf2ebd` — `test: cover structured tool diagnostics and privacy` |
+| Step 6 remote status | Pushed to the feature branch on 9 November 2026; not yet PR-merged |
+| Working tree | Steps 5–6 implementation commits are pushed; Step 7 verification and documentation closeout are in progress |
 | Local main synchronization | `git pull origin main` completed successfully on 9 November 2026 |
-| Working tree | Step 5 code and tests are committed and pushed; documentation closeout is in progress |
 
 PR #8 integrated Steps 1–3 of the approved Phase 1A ToolResult contract.
 
@@ -97,6 +99,30 @@ Verification performed on the feature branch:
 - Four implementation files changed: `include/numerick/tool_agent.hpp`, `src/core/tool_agent.cpp`, `src/main.cpp` and `tests/tool_agent_tests.cpp`.
 
 No fresh live Ollama or continuous-voice runtime smoke test was performed specifically for this Step 5 change.
+
+### Phase 1A Step 6 — Regression tests
+
+Implemented in feature commit `8cf2ebd` — `test: cover structured tool diagnostics and privacy` on `feat/phase-1a-diagnostics-compatibility`.
+
+The commit was pushed to the remote feature branch on 9 November 2026. It has not yet been merged into `main`; no PR merge is claimed in this snapshot.
+
+Regression coverage added:
+
+- Verified all five structured tool statuses and their associated diagnostic metadata.
+- Verified status counters, processed/not-executed accounting and early-return behavior.
+- Covered malformed tool requests and agent-level rejection metadata, including unavailable duration and `handlerInvoked = false`.
+- Verified conversation compatibility and preservation of safe public error messages.
+- Added a privacy regression test proving internal `diagnosticDetails` do not enter conversation history or model-facing tool messages.
+
+Verification performed on the feature branch:
+
+- Release build — successful after the final test changes.
+- Focused tests: `ctest --test-dir .\build-release -R "tool_agent_tests|tool_agent_conversation_tests" --output-on-failure` — 2/2 passed.
+- Full suite: `ctest --test-dir .\build-release --output-on-failure` — 12/12 passed.
+- `git diff --check` — passed.
+- Two test files changed: `tests/tool_agent_tests.cpp` and `tests/tool_agent_conversation_tests.cpp`.
+
+These results verify automated regression coverage. They do not replace the clean integration verification and manual runtime checks required in Step 7.
 
 ### Phase 1A ToolResult implementation — PR #8
 
@@ -191,9 +217,9 @@ This did not change the machine/user execution policy permanently. The native bu
 
 ## 6. Next work item
 
-**Phase 1A — Step 6: Regression tests.**
+**Phase 1A — Step 7: Integration verification.**
 
-Steps 1–4 of the approved ToolResult implementation sequence are merged into `main`. Step 5 is implemented and pushed as feature commit `8d3a206`; it is not yet merged into `main`.
+Steps 1–4 of the approved ToolResult implementation sequence are merged into `main`. Step 5 diagnostics and Step 6 regression tests are implemented, tested, committed and pushed on the feature branch. Neither Step 5 nor Step 6 is yet PR-merged.
 
 The approved implementation contract is documented in `PHASE1A_TOOLRESULT_CONTRACT.md`.
 
@@ -203,27 +229,43 @@ The approved implementation contract is documented in `PHASE1A_TOOLRESULT_CONTRA
 
 **Step 5 implementation commit:** `8d3a206` (pushed; not yet PR-merged)
 
+**Step 6 regression-test commit:** `8cf2ebd` (pushed; not yet PR-merged)
+
 ### Objective
 
-Add explicit regression assertions for the expanded ToolAgent diagnostics and protect the structured-result, counter-accounting and conversation-compatibility guarantees.
+Complete integration verification of Phase 1A before preparing the feature branch for integration into `main`.
 
 ### Scope
 
-- `tests/tool_agent_tests.cpp`
-- `tests/tool_agent_conversation_tests.cpp`
+- Clean Release build verification.
+- Complete CTest suite.
+- Appropriate manual runtime smoke tests, including tool execution and diagnostic reporting.
+- Conversation compatibility and safe diagnostic-output checks.
+- Git branch, commit history and working-tree verification.
+- Final documentation handoff recording verified results and remaining limitations.
 
 ### Acceptance criteria
 
-- Tests verify the per-tool diagnostic name, typed status, typed error code, optional duration, handler-invocation state and safe error message.
-- Agent-level results created before registry submission retain unavailable duration and `handlerInvoked = false`.
-- All five statuses remain correctly represented and counted.
-- Processed/not-executed counter equations and successful early-return accounting remain correct.
-- Conversation tests preserve the Ollama tool-message protocol and successful textual outputs.
-- Internal `diagnosticDetails` are not exposed through conversation history or model-facing tool messages.
+- Clean Release verification completes successfully.
+- The complete CTest suite passes.
+- Relevant manual runtime checks are performed and their results documented, with unavailable checks explicitly identified.
+- Structured tool execution and conversation behavior remain compatible.
+- Diagnostic output exposes safe public messages without exposing internal diagnostic details.
+- Steps 5 and 6 commits are verified on the intended feature branch.
+- Known limitations remain accurately documented, including the absence of timeout enforcement and cancellation propagation.
+- No unmerged implementation is described as merged.
 
-Timeout and cancellation enforcement remain out of scope. Permission and confirmation design remains Phase 1B.
+### Test procedure
 
-After Step 6, proceed to Step 7 integration verification.
+1. Run `.\scripts\verify-release.ps1 -Clean`.
+2. Run the complete CTest suite.
+3. Perform appropriate manual smoke tests using the available local runtime.
+4. Inspect `git status`, branch tracking and recent commit history.
+5. Review and finalize the project documentation.
+
+### Guardrails
+
+Do not claim timeout/cancellation enforcement or Phase 1B permission controls. Do not claim the feature is merged until a PR is actually merged.
 
 ## 7. Verification commands
 
