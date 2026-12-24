@@ -1,8 +1,8 @@
 # NUMERICK — Product Roadmap
 
-**Last reconciled:** 8 November 2026<br>
+**Last reconciled:** 24 December 2026
 **Current project version:** `1.2.0`<br>
-**Current integrated milestone:** Voice Engine 2.1 and Windows application launching (merged to `main`)<br>
+**Current integrated milestone:** Phase 1A complete (PR #10 merged); Phase 1B permission architecture is next
 **Detailed source of truth:** [NUMERICK_MASTER_CHECKLIST.md](./NUMERICK_MASTER_CHECKLIST.md)<br>
 **Verified implementation snapshot:** [CURRENT_STATE.md](./CURRENT_STATE.md)
 
@@ -18,8 +18,8 @@ The existing core application remains C++17. New components may use the language
 |---|---|---|
 | Phase 0 | Reconcile baseline, verify build/tests/voice/app tests, document current state | Complete; final documentation handoff merged through PR #4 and PR #5 |
 | Voice Engine 2.1 | Continuous Whisper/VAD voice, persistent native NVIDIA Qwen3-TTS, speech fallback, Windows app launching | Merged in PR #3 |
-| Phase 1A | Audit, approve the standard tool contract, implement and test the tool execution foundation | Audit merged in PR #6; ToolResult contract approved; implementation next |
-| Phase 1B | Permission levels and confirmation rules | Planned; depends on Phase 1A design |
+| Phase 1A | Audit, approve the standard tool contract, implement and test the tool execution foundation | Complete; Steps 1–7 merged through PRs #8, #9 and #10 on 24 December 2026 |
+| Phase 1B | Permission levels and confirmation rules | Active; specification approved on 24 December 2026 |
 | Phase 1C | Structured diagnostics, health checks, recovery and worker lifecycle | Planned |
 
 ## Roadmap sequence
@@ -50,8 +50,14 @@ The existing core application remains C++17. New components may use the language
 
 ## Current next step
 
-Phase 0 is complete. The Phase 1A architecture audit was merged through PR #6 on 8 November 2026, with merge commit `c91a582`.
+**Phase 1B — Permission and confirmation model.**
 
-The standard `ToolResult` contract is approved and documented in `PHASE1A_TOOLRESULT_CONTRACT.md` on branch `docs/phase-1a-toolresult-contract-design`. This branch contains documentation only; no production implementation has started.
+Phase 1A Steps 1–7 are complete and merged into `main` through PR #10 on 24 December 2026. Merge commit: `596e05b`.
 
-The next task is to complete the contract-design documentation handoff and then create an implementation branch from the merged baseline. Begin with the core `ToolStatus`, `ToolErrorCode`, and private-state `ToolResult` class, its factories, stable name-conversion functions, and focused unit tests.
+The approved implementation contract is `PHASE1B_PERMISSION_MODEL.md`.
+
+The first implementation task is to add host-owned permission metadata to tool registration, define the four permission levels (`ReadOnly`, `Reversible`, `Consequential`, `Restricted`), classify all nine existing tools and add focused tests. The current `open_application` tool is classified as Reversible and requires confirmation by default. The eight information-inspection tools are ReadOnly.
+
+The permission gate must ultimately protect the ToolRegistry execution boundary, including model-directed calls, the deterministic C++ relationship path and compatibility interfaces. The model cannot assign permissions or authorize its own requests.
+
+Per-tool timeout enforcement, cooperative cancellation inside running handlers and secret-redacted structured execution events remain open Phase 1 reliability items. Phase 1A integration must not be interpreted as completion of those separate capabilities.

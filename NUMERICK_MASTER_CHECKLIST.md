@@ -1,7 +1,7 @@
 # NUMERICK — Master Development Checklist
 
 **Document type:** Living product roadmap and implementation ledger<br>
-**Roadmap baseline:** 8 November 2026<br>
+**Roadmap baseline:** 24 December 2026 (Phase 1A merge and Phase 1B kickoff)
 **Project direction:** A personal, voice-first AI companion for the Windows PC, with perception, memory, reasoning, computer control, research and engineering capabilities.<br>
 **Implementation policy:** Choose the language per component based on reliability, development speed, maintainability and ecosystem fit. Retain the existing C++17 core; use local-first inference where practical and hybrid cloud/remote inference for workloads that exceed the laptop's limits. See DEC-009.
 
@@ -659,36 +659,40 @@ Do not start continuous visual surveillance, unrestricted computer control or au
 > Update this panel whenever the active task changes. There must be only one active work item.
 
 - **Current phase:** Phase 1 — Reliability, safety and tool foundations.
-- **Current work item:** Phase 1A — Prepare and review the integration pull request.
-- **Status:** Steps 1–4 are merged into `main`. Steps 5–6 are implemented and tested. Step 7 clean integration verification passed on 24 December 2026. Steps 5–7 remain on the feature branch, pending PR review and merge.
-- **Implementation branch:** `feat/phase-1a-diagnostics-compatibility`.
-- **Base commit:** `20aeabc` — PR #9 merge into `main`.
-- **Step 5 commit:** `8d3a206` — structured tool execution diagnostics.
-- **Step 6 commit:** `8cf2ebd` — regression tests for structured diagnostics and privacy.
-- **Step 5 documentation commit:** `20ffa8e`.
-- **Step 6 completion / Step 7 handoff commit:** `1f1c89d`.
-- **Step 7 completion documentation commit:** `bb2e7c5`.
-- **Expected deliverable:** A reviewable pull request integrating Phase 1A Steps 5–7 into `main`.
-- **Files/modules in scope:** Feature-branch implementation, regression tests, integration verification evidence and project documentation.
-- **Dependencies:** Phase 1A Steps 1–7 completed; clean Release verification and manual integration checks passed.
-- **Test procedure:** Review the complete branch diff against `main`, verify branch synchronization, create the PR, inspect CI and resolve any review findings.
-- **Acceptance evidence:** Correct implementation and test commits included; clean Release and 12/12 CTest evidence documented; manual text and voice checks documented; CI passes; PR reviewed before merge.
-- **Guardrails:** Do not claim timeout/cancellation enforcement or Phase 1B permission controls. Do not claim Steps 5–7 are merged until the PR is actually merged.
+- **Current work item:** Phase 1B, Step 1 — Permission architecture and tool classification.
+- **Phase 1A status:** Steps 1–7 complete and merged through PR #10 on 24 December 2026.
+- **Current branch:** `feat/phase-1b-permission-model`.
+- **Branch base:** `596e05b2207621018f8106e843332c941f048215` (PR #10 merge commit).
+- **Specification:** `PHASE1B_PERMISSION_MODEL.md` — approved for implementation on 24 December 2026.
+- **Expected deliverable:** Host-owned permission-level metadata and explicit classifications for all nine currently registered tools, with focused regression tests.
+- **Files/modules initially in scope:** `include/numerick/tool_registry.hpp`, `src/tools/tool_registry.cpp`, tool-registration files under `src/tools/`, and registry tests. Exact edits must be based on a fresh local source inspection.
+- **Dependencies:** Phase 1A structured `ToolResult` and registry execution integration are merged.
+- **Test procedure:** Add focused permission metadata/classification tests, build affected targets, run relevant CTest targets, then run the full Release verification at the milestone boundary.
+- **Acceptance evidence:** Every registered tool has an explicit host-defined permission level; unknown/unclassified tools fail closed; model arguments cannot modify permission metadata; ReadOnly behavior and existing output remain unchanged.
+- **Guardrails:** No production confirmation prompts or runtime behavior changes until the metadata model and policy interfaces are reviewed. No permission bypass in deterministic or compatibility paths. Do not claim timeout/cancellation enforcement while it remains unimplemented.
 
-## Phase 1A work sequence
+## Phase 1A closeout
 
-- [x] Inspect and document the existing tool execution architecture in `PHASE1A_TOOL_EXECUTION_AUDIT.md` (merged through PR #6).
-- [x] Design and approve the standard `ToolResult` contract in `PHASE1A_TOOLRESULT_CONTRACT.md`.
-- [x] Define the incremental implementation sequence and test requirements in the approved contract.
-- [x] **Step 1 – Core result type:** Implement statuses, error codes, private-state result class, factories, name conversion and focused tests. Commit `c510abe`.
-- [x] **Step 2 – Tool registry:** Return structured outcomes, attach registry-owned duration and handler-invocation metadata, and distinguish validation, unknown-tool and execution failures. Commit `ccee489`.
-- [x] **Step 3 – Existing tool migration:** Migrate built-in, application and all seven project-file handlers. Commits `94c1033` and `ce721a2`.
-- [x] **Step 4 – ToolAgent integration:** Migrate deterministic and model-directed execution paths; classify all five statuses; implement derived processed/not-executed accounting and early-return handling. Merged through PR #9 (`29a9a0a`).
-- [x] **Step 5 – Diagnostics and conversation compatibility:** Add typed per-tool diagnostic metadata, update console and activity-log reporting, and preserve conversation privacy and Ollama compatibility. Implemented and verified locally; commit `8d3a206` pushed to `feat/phase-1a-diagnostics-compatibility` (not yet PR-merged).
-- [x] **Step 6 — Regression tests:** Add explicit assertions for diagnostic metadata, all five statuses, counter equations, early returns, agent-level rejection metadata, conversation compatibility and successful output preservation. Commit `8cf2ebd`.
-- [x] **Step 7 — Integration verification:** Complete clean Release configuration and build, full CTest (12/12), manual application startup, text-agent and voice-agent tool execution, console diagnostics, activity-log verification and repository-state checks. Completed 24 December 2026.
+- [x] Steps 1–4 — structured result contract, registry integration, tool migration and ToolAgent accounting (PRs #8 and #9).
+- [x] Step 5 — typed diagnostics and conversation compatibility (PR #10).
+- [x] Step 6 — regression tests for status accounting, privacy and compatibility (PR #10).
+- [x] Step 7 — clean Release verification, full CTest and manual text/voice integration checks (PR #10 documentation).
+- [x] PR #10 merged into `main`; local `main` synchronized at `596e05b`.
 
----
+## Phase 1B work sequence
+
+- [ ] **Step 1 — Permission architecture:** Add permission levels and host-owned metadata; classify all nine current tools; add focused tests.
+- [ ] **Step 2 — Confirmation policy:** Add text/voice confirmation providers and exact, single-use approval binding.
+- [ ] **Step 3 — Execution enforcement:** Gate the registry boundary and protect model-directed, deterministic and compatibility paths.
+- [ ] **Step 4 — Regression and integration verification:** Test all levels, denial, approval, cancellation, text/voice parity and bypass resistance; run clean Release verification.
+
+## Outstanding Phase 1 reliability items
+
+- [ ] Enforced per-tool timeouts and cooperative cancellation propagation into running handlers.
+- [ ] Secret-redacted structured execution events with start/end timestamps.
+- [~] Broader error mapping and repeated-call/timeout/cancellation test coverage.
+
+
 # 5. Supporting project records
 
 Keep these files at the repository root (or update the equivalent existing documents if they already exist):

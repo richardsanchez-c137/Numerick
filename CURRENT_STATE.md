@@ -1,9 +1,9 @@
 # NUMERICK — Current State
 
-**Verified snapshot:** 24 December 2026<br>
+**Verified snapshot:** 24 December 2026 (post-PR #10 merge)
 **Repository:** https://github.com/richardsanchez-c137/Numerick<br>
 **Project version:** `1.2.0`<br>
-**Feature milestone:** Phase 1A — Steps 1–4 merged; Steps 5–6 implemented and tested; Step 7 clean integration verification passed; Steps 5–7 remain on the feature branch pending PR<br>
+**Feature milestone:** Phase 1A — Steps 1–7 complete and merged into `main` through PR #10; Phase 1B permission and confirmation model is the active milestone.
 **Primary platform:** Windows<br>
 **Core language/build:** Existing C++17 core / CMake; component languages selected by technical fit (DEC-009)<br>
 **Status authority:** This file records observed repository, build, test and manual-run evidence. Planned capabilities are not described as implemented.
@@ -25,14 +25,19 @@
 | PR #9 final feature commit | `29a9a0a` |
 | PR #9 commits | 2 |
 | PR #9 files changed | 6 |
-| Current implementation branch | `feat/phase-1a-diagnostics-compatibility` |
+| PR #10 | [feat: complete Phase 1A diagnostics and integration](https://github.com/richardsanchez-c137/Numerick/pull/10) |
+| PR #10 state | Merged on 24 December 2026 |
+| PR #10 merge commit | `596e05b` |
+| PR #10 feature head | `5d46d94` |
+| PR #10 files changed | 8 |
+| Phase 1A implementation branch (historical) | `feat/phase-1a-diagnostics-compatibility` |
 | Implementation branch base | `20aeabc` |
 | Step 5 implementation commit | `8d3a206` — `feat: add structured tool execution diagnostics` |
-| Step 5 remote status | Pushed to the feature branch on 9 November 2026; not yet PR-merged |
+| Step 5 remote status | Merged into main through PR #10 on 24 December 2026 |
 | Step 6 regression-test commit | `8cf2ebd` — `test: cover structured tool diagnostics and privacy` |
-| Step 6 remote status | Pushed to the feature branch on 9 November 2026; not yet PR-merged |
+| Step 6 remote status | Merged into main through PR #10 on 24 December 2026 |
 | Runtime-generated files | Runtime verification made no tracked-file changes; `data/activity.log` is ignored by `.gitignore` |
-| Local main synchronization | `git pull origin main` completed successfully on 9 November 2026 |
+| Local main synchronization | Fast-forwarded to `596e05b` after PR #10 merged on 24 December 2026 |
 | Step 7 verification | Clean Release and manual text/voice integration checks passed on 24 December 2026 |
 | Latest feature-branch commit before verification documentation | `1f1c89d` — docs: record Phase 1A Step 6 completion and Step 7 handoff |
 | Step 7 completion documentation commit | `bb2e7c5` — final integration verification record |
@@ -86,7 +91,7 @@ The local main branch was synchronized with origin/main at merge commit `20aeabc
 
 Implemented in feature commit `8d3a206` — `feat: add structured tool execution diagnostics` on `feat/phase-1a-diagnostics-compatibility`.
 
-The commit was pushed to the remote feature branch on 9 November 2026. It has not yet been merged into `main`; no PR merge is claimed in this snapshot.
+The commit was pushed to the remote feature branch on 9 November 2026. Integrated into `main` through PR #10 on 24 December 2026.
 
 Implementation:
 - Expanded `ToolCallDiagnostic` with typed status and error code, optional duration, handler-invocation state and safe error message.
@@ -107,7 +112,7 @@ No fresh live Ollama or continuous-voice runtime smoke test was performed specif
 
 Implemented in feature commit `8cf2ebd` — `test: cover structured tool diagnostics and privacy` on `feat/phase-1a-diagnostics-compatibility`.
 
-The commit was pushed to the remote feature branch on 9 November 2026. It has not yet been merged into `main`; no PR merge is claimed in this snapshot.
+The commit was pushed to the remote feature branch on 9 November 2026. Integrated into `main` through PR #10 on 24 December 2026.
 
 Regression coverage added:
 
@@ -311,49 +316,50 @@ This did not change the machine/user execution policy permanently. The native bu
 
 ## 6. Next work item
 
-**Phase 1A — Prepare and review the integration pull request.**
+**Phase 1B — Permission and confirmation model.**
 
-Steps 1–4 are merged into `main`. Steps 5–6 are implemented and tested, and Step 7 integration verification has passed. Steps 5–7 remain on `feat/phase-1a-diagnostics-compatibility`; no merge is claimed.
+Phase 1A Steps 1–7 are complete and integrated into `main` through PR #10. The merge commit is `596e05b` (`596e05b2207621018f8106e843332c941f048215`). Local `main` was fast-forwarded to this commit and verified clean before the Phase 1B branch was created.
 
-The approved implementation contract remains documented in `PHASE1A_TOOLRESULT_CONTRACT.md`.
-
-**Current branch:** `feat/phase-1a-diagnostics-compatibility`
-
-**Base commit:** `20aeabc`
-
-**Step 5 implementation commit:** `8d3a206`
-
-**Step 6 regression-test commit:** `8cf2ebd`
-
-**Step 5 documentation commit:** `20ffa8e`
-
-**Step 6 completion / Step 7 handoff documentation commit:** `1f1c89d`
-
-**Step 7 completion documentation commit:** `bb2e7c5`
+**Current branch:** `feat/phase-1b-permission-model`
+**Branch base:** `596e05b`
+**Current work item:** Finalize the Phase 1B permission specification and implement the host-owned permission metadata and classification foundation.
 
 ### Objective
 
-Prepare a reviewable pull request integrating Phase 1A Steps 5–7 into `main`.
+Define and implement a permission system that prevents model-directed or deterministic tool execution from invoking a handler without host authorization.
 
 ### Scope
 
-- Review the complete feature-branch diff against `main`.
-- Verify implementation, tests and documentation are included.
-- Confirm remote branch synchronization.
-- Create the integration pull request targeting `main`.
-- Review CI results and address any integration issues.
+- Use `PHASE1B_PERMISSION_MODEL.md` as the approved implementation contract.
+- Define `ReadOnly`, `Reversible`, `Consequential` and `Restricted` permission levels.
+- Add host-owned permission metadata to tool registration.
+- Classify all nine existing tools.
+- Define confirmation-provider and permission-decision interfaces without yet adding prompts to every runtime path.
+- Add focused tests for classification, unknown/unclassified tools and metadata defaults.
+- Preserve Phase 1A result semantics and the existing Ollama conversation protocol.
 
-### Acceptance criteria
+### Acceptance criteria for the first implementation step
 
-- The pull request contains the intended Step 5 implementation, Step 6 regression tests and Step 7 verification documentation.
-- Clean Release and full CTest evidence are included.
-- Manual text-agent and voice-agent checks are documented.
-- No unsupported timeout, cancellation or Phase 1B permission claims are made.
-- The pull request is reviewed and merged only after the required approval.
+- Every registered tool has an explicit permission level.
+- An unknown or unclassified tool cannot be executed.
+- Permission metadata is not model-controlled.
+- Existing ReadOnly tools retain their current behavior.
+- `open_application` is classified as `Reversible` and is not silently granted automatic approval.
+- Focused tests and the full build pass.
+
+### Outstanding reliability work
+
+Phase 1A integration is complete, but some broader Phase 1 reliability checklist items remain open: per-tool timeout enforcement, cancellation propagation into running handlers, secret-redacted structured execution events and broader error-mapping coverage. These are not claimed complete by the Phase 1A merge and must remain visible in the roadmap.
 
 ### Guardrails
 
-Do not claim Steps 5–7 are merged until the pull request is actually merged.
+- Do not let the model assign, change or override permission levels.
+- Enforce authorization at the registry execution boundary, not only in the model-directed loop.
+- Protect deterministic and legacy compatibility paths.
+- Denial must use `Rejected` / `PermissionDenied`; pending-operation cancellation must use `Cancelled` / `Cancelled`.
+- Do not claim immediate interruption of synchronous non-cooperative handlers.
+- No broad UI Automation, shell execution or unrelated refactoring in this phase.
+
 
 ## 7. Verification commands
 

@@ -2,6 +2,29 @@
 
 This log records verified implementation and repository outcomes. It is intentionally concise; architecture rationale belongs in `DECISIONS.md`, while the current snapshot belongs in `CURRENT_STATE.md`.
 
+## 2026-12-24 — Phase 1A merged; Phase 1B permission-model work started
+
+### Phase 1A integration closeout
+
+- PR #10, `feat: complete Phase 1A diagnostics and integration`, was merged into `main` on 24 December 2026.
+- Merge commit: `596e05b2207621018f8106e843332c941f048215`.
+- The PR integrated Phase 1A Steps 5–7: typed diagnostics, privacy/compatibility regression tests and integration-verification records.
+- Before the merge, local clean Release verification passed: 63/63 build steps and 12/12 CTest suites.
+- Manual text-agent and voice-agent read-only tool checks passed; diagnostic console and activity-log records matched.
+- GitHub Actions Windows UCRT64 CI passed for PR #10.
+- Local `main` was fast-forwarded to `596e05b`; `git status -sb` showed `## main...origin/main`.
+
+### Phase 1B kickoff
+
+- Created local branch `feat/phase-1b-permission-model` from `main` at `596e05b`.
+- Initial branch verification showed a clean working tree and the expected base commit.
+- Approved `PHASE1B_PERMISSION_MODEL.md` as the Phase 1B implementation contract.
+- First implementation work item: add host-owned permission metadata and classify all nine current tools, with focused tests. No production code changes are part of this documentation bootstrap.
+
+### Outstanding limitations
+
+Per-tool timeout enforcement, cancellation propagation into running handlers, secret-redacted structured execution events and broader error-mapping coverage remain open. The Phase 1A merge does not claim those capabilities are complete. Immediate interruption of synchronous non-cooperative handlers is not promised.
+
 ## 2026-12-24 — Phase 1A Step 7 integration verification completed
 
 ### Scope
