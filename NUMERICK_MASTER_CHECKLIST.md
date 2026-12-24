@@ -667,6 +667,7 @@ Do not start continuous visual surveillance, unrestricted computer control or au
 - **Step 6 commit:** `8cf2ebd` — regression tests for structured diagnostics and privacy.
 - **Step 5 documentation commit:** `20ffa8e`.
 - **Step 6 completion / Step 7 handoff commit:** `1f1c89d`.
+- **Step 7 completion documentation commit:** `bb2e7c5`.
 - **Expected deliverable:** A reviewable pull request integrating Phase 1A Steps 5–7 into `main`.
 - **Files/modules in scope:** Feature-branch implementation, regression tests, integration verification evidence and project documentation.
 - **Dependencies:** Phase 1A Steps 1–7 completed; clean Release verification and manual integration checks passed.
