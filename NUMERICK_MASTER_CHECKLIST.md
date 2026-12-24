@@ -659,18 +659,20 @@ Do not start continuous visual surveillance, unrestricted computer control or au
 > Update this panel whenever the active task changes. There must be only one active work item.
 
 - **Current phase:** Phase 1 — Reliability, safety and tool foundations.
-- **Current work item:** Phase 1A — Step 7: Integration verification.
-- **Status:** Steps 1–4 are merged into `main`. Step 5 is implemented, tested, committed and pushed. Step 6 regression tests are implemented, tested, committed (`8cf2ebd`) and pushed. Step 7 is the only active implementation item.
+- **Current work item:** Phase 1A — Prepare and review the integration pull request.
+- **Status:** Steps 1–4 are merged into `main`. Steps 5–6 are implemented and tested. Step 7 clean integration verification passed on 24 December 2026. Steps 5–7 remain on the feature branch, pending PR review and merge.
 - **Implementation branch:** `feat/phase-1a-diagnostics-compatibility`.
 - **Base commit:** `20aeabc` — PR #9 merge into `main`.
 - **Step 5 commit:** `8d3a206` — structured tool execution diagnostics.
 - **Step 6 commit:** `8cf2ebd` — regression tests for structured diagnostics and privacy.
-- **Expected deliverable:** Complete integration verification of Phase 1A, including a clean build, full CTest, appropriate manual checks, repository-state verification and final documentation handoff.
-- **Files/modules in scope:** Complete Phase 1A implementation and integration, build configuration, tests and project documentation.
-- **Dependencies:** Steps 1–6 completed on `feat/phase-1a-diagnostics-compatibility`.
-- **Test procedure:** Perform clean Release verification, complete CTest, inspect Git state and run appropriate manual smoke tests.
-- **Acceptance evidence:** Build and tests pass; existing behavior and conversation compatibility remain intact; manual checks and limitations are documented; branch and commit history are verified.
-- **Guardrails:** Do not claim timeout/cancellation enforcement or Phase 1B permission controls. Do not claim the feature is merged until a PR is actually merged.
+- **Step 5 documentation commit:** `20ffa8e`.
+- **Step 6 completion / Step 7 handoff commit:** `1f1c89d`.
+- **Expected deliverable:** A reviewable pull request integrating Phase 1A Steps 5–7 into `main`.
+- **Files/modules in scope:** Feature-branch implementation, regression tests, integration verification evidence and project documentation.
+- **Dependencies:** Phase 1A Steps 1–7 completed; clean Release verification and manual integration checks passed.
+- **Test procedure:** Review the complete branch diff against `main`, verify branch synchronization, create the PR, inspect CI and resolve any review findings.
+- **Acceptance evidence:** Correct implementation and test commits included; clean Release and 12/12 CTest evidence documented; manual text and voice checks documented; CI passes; PR reviewed before merge.
+- **Guardrails:** Do not claim timeout/cancellation enforcement or Phase 1B permission controls. Do not claim Steps 5–7 are merged until the PR is actually merged.
 
 ## Phase 1A work sequence
 
@@ -682,8 +684,8 @@ Do not start continuous visual surveillance, unrestricted computer control or au
 - [x] **Step 3 – Existing tool migration:** Migrate built-in, application and all seven project-file handlers. Commits `94c1033` and `ce721a2`.
 - [x] **Step 4 – ToolAgent integration:** Migrate deterministic and model-directed execution paths; classify all five statuses; implement derived processed/not-executed accounting and early-return handling. Merged through PR #9 (`29a9a0a`).
 - [x] **Step 5 – Diagnostics and conversation compatibility:** Add typed per-tool diagnostic metadata, update console and activity-log reporting, and preserve conversation privacy and Ollama compatibility. Implemented and verified locally; commit `8d3a206` pushed to `feat/phase-1a-diagnostics-compatibility` (not yet PR-merged).
-- [x] **Step 6 – Regression tests:** Add explicit assertions for diagnostic metadata, all five statuses, counter equations, early returns, agent-level rejection metadata, conversation compatibility and successful output preservation.
-- [ ] **Step 7 – Integration verification (CURRENT ACTIVE ITEM):** Build, run complete CTest, perform appropriate manual checks and update project records with verified evidence.
+- [x] **Step 6 — Regression tests:** Add explicit assertions for diagnostic metadata, all five statuses, counter equations, early returns, agent-level rejection metadata, conversation compatibility and successful output preservation. Commit `8cf2ebd`.
+- [x] **Step 7 — Integration verification:** Complete clean Release configuration and build, full CTest (12/12), manual application startup, text-agent and voice-agent tool execution, console diagnostics, activity-log verification and repository-state checks. Completed 24 December 2026.
 
 ---
 # 5. Supporting project records

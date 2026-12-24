@@ -2,6 +2,78 @@
 
 This log records verified implementation and repository outcomes. It is intentionally concise; architecture rationale belongs in `DECISIONS.md`, while the current snapshot belongs in `CURRENT_STATE.md`.
 
+## 2026-12-24 — Phase 1A Step 7 integration verification completed
+
+### Scope
+
+Complete clean Release verification and validate the structured diagnostics integration through actual text-agent and voice-agent runtime execution.
+
+### Verification evidence
+
+- `.\scripts\verify-release.ps1 -Clean` — passed.
+- Fresh CMake configuration using Ninja and GCC 16.2.0 — passed.
+- Release build — 63/63 build steps completed.
+- Full CTest suite — 12/12 passed.
+- Version consistency — passed (`1.2.0`).
+
+### Manual runtime checks
+
+- Launched NUMERICK using `.\scripts\run-numerick.ps1`.
+- Application started successfully with Ollama and `qwen3.5:4b`.
+- Nine registered tools were reported.
+- Local Whisper speech input initialized.
+- Native NVIDIA NVIGI Qwen3-TTS worker was selected with CUDA backend.
+- Actual audible TTS playback was not independently verified.
+
+### Text-agent integration
+
+- Executed a read-only `read_project_file` request against `CMakeLists.txt`.
+- Correctly returned project name Numerick and required C++ standard C++17.
+- One tool requested, processed and succeeded.
+- Duration: 3 ms; handler invoked.
+- Console diagnostic counters and per-tool metadata were correct.
+
+### Voice-agent integration
+
+- Whisper successfully transcribed the read-only project-file request.
+- Executed `read_project_file` successfully through the voice-agent path.
+- Correctly returned project name Numerick and required C++ standard C++17.
+- Two model requests, one tool round, one successful tool execution.
+- Duration: 1 ms; handler invoked.
+- Voice session stopped normally.
+
+### Activity-log verification
+
+Verified both executions in `data/activity.log`:
+
+- Text-agent record: 24 December 2026, 17:33:51.
+- Voice-agent record: 24 December 2026, 17:36:16.
+- Aggregate counters and per-tool diagnostic metadata matched console output.
+- Confirmed `data/` is ignored by `.gitignore`.
+
+### Repository state
+
+- Feature branch: `feat/phase-1a-diagnostics-compatibility`.
+- Base commit: `20aeabc`.
+- Latest feature-branch commit before this documentation update: `1f1c89d`.
+- Local branch was synchronized with its remote.
+- Runtime verification introduced no tracked-file modifications.
+- Steps 5–7 remain unmerged; no PR merge is claimed.
+
+### Outcome
+
+Phase 1A Step 7 integration verification completed successfully on 24 December 2026.
+
+Clean Release configuration, build, automated tests, application startup, text-agent tool execution, voice-agent tool execution and activity-log diagnostics all passed.
+
+Timeout enforcement, cancellation propagation and Phase 1B permission controls remain unimplemented. Actual audible TTS playback remains unverified.
+
+### Current work item
+
+**Phase 1A — Prepare and review the integration pull request.**
+
+Review the feature-branch diff against `main`, verify the intended implementation and documentation are included, create the PR and review CI results before merge.
+
 ## 2026-11-09 — Phase 1A Step 6 regression tests completed, verified, committed and pushed
 
 ### Scope
@@ -78,7 +150,7 @@ Complete typed per-tool diagnostics and update text/voice console and activity-l
 - Pushed successfully to `feat/phase-1a-diagnostics-compatibility` on 9 November 2026.
 - The commit is not yet merged into `main`; no PR merge is claimed.
 
-### Current work item
+### Next work item at that time
 
 **Phase 1A — Step 6: Regression tests.**
 

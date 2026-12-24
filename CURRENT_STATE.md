@@ -1,9 +1,9 @@
 # NUMERICK — Current State
 
-**Verified snapshot:** 9 November 2026<br>
+**Verified snapshot:** 24 December 2026<br>
 **Repository:** https://github.com/richardsanchez-c137/Numerick<br>
 **Project version:** `1.2.0`<br>
-**Feature milestone:** Phase 1A — Steps 1–4 merged; Steps 5–6 implemented, tested and pushed; Step 7 integration verification current<br>
+**Feature milestone:** Phase 1A — Steps 1–4 merged; Steps 5–6 implemented and tested; Step 7 clean integration verification passed; Steps 5–7 remain on the feature branch pending PR<br>
 **Primary platform:** Windows<br>
 **Core language/build:** Existing C++17 core / CMake; component languages selected by technical fit (DEC-009)<br>
 **Status authority:** This file records observed repository, build, test and manual-run evidence. Planned capabilities are not described as implemented.
@@ -31,8 +31,10 @@
 | Step 5 remote status | Pushed to the feature branch on 9 November 2026; not yet PR-merged |
 | Step 6 regression-test commit | `8cf2ebd` — `test: cover structured tool diagnostics and privacy` |
 | Step 6 remote status | Pushed to the feature branch on 9 November 2026; not yet PR-merged |
-| Working tree | Steps 5–6 implementation commits are pushed; Step 7 verification and documentation closeout are in progress |
+| Runtime-generated files | Runtime verification made no tracked-file changes; `data/activity.log` is ignored by `.gitignore` |
 | Local main synchronization | `git pull origin main` completed successfully on 9 November 2026 |
+| Step 7 verification | Clean Release and manual text/voice integration checks passed on 24 December 2026 |
+| Latest feature-branch commit before verification documentation | `1f1c89d` — docs: record Phase 1A Step 6 completion and Step 7 handoff |
 
 PR #8 integrated Steps 1–3 of the approved Phase 1A ToolResult contract.
 
@@ -122,7 +124,98 @@ Verification performed on the feature branch:
 - `git diff --check` — passed.
 - Two test files changed: `tests/tool_agent_tests.cpp` and `tests/tool_agent_conversation_tests.cpp`.
 
-These results verify automated regression coverage. They do not replace the clean integration verification and manual runtime checks required in Step 7.
+These results verify automated regression coverage. The clean integration verification and manual runtime checks were subsequently completed on 24 December 2026, as documented in the following Step 7 section.
+
+### Phase 1A Step 7 — Integration verification
+
+Integration verification performed on 24 December 2026 on branch `feat/phase-1a-diagnostics-compatibility`.
+
+#### Clean Release verification
+
+Command:
+
+`.\scripts\verify-release.ps1 -Clean`
+
+Results:
+
+- Version consistency check — passed (`1.2.0`).
+- Fresh CMake configuration — successful using Ninja and GCC 16.2.0.
+- Fresh Release build — all 63/63 build steps completed successfully.
+- Complete CTest suite — 12/12 tests passed.
+- Script reported: `Release verification passed: configure, build, and CTest all succeeded.`
+
+#### Manual application startup
+
+Launched using:
+
+`.\scripts\run-numerick.ps1`
+
+Observed:
+
+- NUMERICK 1.2.0 started successfully.
+- Ollama connected at `127.0.0.1:11434`.
+- Model selected: `qwen3.5:4b`.
+- Nine tools registered.
+- Whisper local speech input configured.
+- Native NVIDIA NVIGI Qwen3-TTS worker selected with CUDA backend; Windows SAPI fallback available.
+
+Actual audible TTS playback was not independently verified.
+
+#### Text-agent tool execution
+
+Requested a read-only inspection of `CMakeLists.txt`.
+
+- Tool: `read_project_file`.
+- Tool calls requested: 1.
+- Processed: 1.
+- Succeeded: 1.
+- Failed/rejected: 0.
+- Duration: 3 ms.
+- Handler invoked: `true`.
+- Returned project name: Numerick.
+- Returned required C++ standard: C++17.
+
+#### Voice-agent tool execution
+
+Used Whisper voice input to request the same read-only project inspection.
+
+- Speech recognition successfully transcribed the request.
+- Tool: `read_project_file`.
+- Model requests: 2.
+- Tool rounds: 1.
+- Tool calls requested: 1.
+- Processed: 1.
+- Succeeded: 1.
+- Failed/rejected: 0.
+- Duration: 1 ms.
+- Handler invoked: `true`.
+- Correct project name and C++17 standard returned.
+- Voice session stopped normally.
+
+#### Activity-log verification
+
+Confirmed both manual executions were recorded in `data/activity.log` on 24 December 2026.
+
+- Text-agent diagnostic record: 17:33:51.
+- Voice-agent diagnostic record: 17:36:16.
+- Both contain aggregate status counters and per-tool name, status, error code, handler invocation and execution duration.
+- The recorded values match the corresponding console diagnostics.
+- `data/` is ignored by `.gitignore`; no runtime log was added to version control.
+
+#### Repository verification
+
+- `git status -sb` showed the feature branch synchronized with `origin`.
+- No tracked files were modified by the manual runtime tests.
+- The activity log remained ignored.
+- Steps 5 and 6 commits and the Step 7 handoff commit were present on the remote feature branch.
+
+#### Integration conclusion
+
+Clean Release configuration, build, all automated tests, application startup, text-agent tool execution, voice-agent tool execution and activity-log diagnostic reporting passed.
+
+The manual tests verified successful tool execution in both agent paths. They did not test actual timeout enforcement, cancellation propagation, Phase 1B permission controls or audible TTS playback.
+
+Step 7 integration verification is complete. Steps 5–7 remain on the feature branch and are not yet merged into `main`.
 
 ### Phase 1A ToolResult implementation — PR #8
 
@@ -217,55 +310,47 @@ This did not change the machine/user execution policy permanently. The native bu
 
 ## 6. Next work item
 
-**Phase 1A — Step 7: Integration verification.**
+**Phase 1A — Prepare and review the integration pull request.**
 
-Steps 1–4 of the approved ToolResult implementation sequence are merged into `main`. Step 5 diagnostics and Step 6 regression tests are implemented, tested, committed and pushed on the feature branch. Neither Step 5 nor Step 6 is yet PR-merged.
+Steps 1–4 are merged into `main`. Steps 5–6 are implemented and tested, and Step 7 integration verification has passed. Steps 5–7 remain on `feat/phase-1a-diagnostics-compatibility`; no merge is claimed.
 
-The approved implementation contract is documented in `PHASE1A_TOOLRESULT_CONTRACT.md`.
+The approved implementation contract remains documented in `PHASE1A_TOOLRESULT_CONTRACT.md`.
 
 **Current branch:** `feat/phase-1a-diagnostics-compatibility`
 
 **Base commit:** `20aeabc`
 
-**Step 5 implementation commit:** `8d3a206` (pushed; not yet PR-merged)
+**Step 5 implementation commit:** `8d3a206`
 
-**Step 6 regression-test commit:** `8cf2ebd` (pushed; not yet PR-merged)
+**Step 6 regression-test commit:** `8cf2ebd`
+
+**Step 5 documentation commit:** `20ffa8e`
+
+**Step 6 completion / Step 7 handoff documentation commit:** `1f1c89d`
 
 ### Objective
 
-Complete integration verification of Phase 1A before preparing the feature branch for integration into `main`.
+Prepare a reviewable pull request integrating Phase 1A Steps 5–7 into `main`.
 
 ### Scope
 
-- Clean Release build verification.
-- Complete CTest suite.
-- Appropriate manual runtime smoke tests, including tool execution and diagnostic reporting.
-- Conversation compatibility and safe diagnostic-output checks.
-- Git branch, commit history and working-tree verification.
-- Final documentation handoff recording verified results and remaining limitations.
+- Review the complete feature-branch diff against `main`.
+- Verify implementation, tests and documentation are included.
+- Confirm remote branch synchronization.
+- Create the integration pull request targeting `main`.
+- Review CI results and address any integration issues.
 
 ### Acceptance criteria
 
-- Clean Release verification completes successfully.
-- The complete CTest suite passes.
-- Relevant manual runtime checks are performed and their results documented, with unavailable checks explicitly identified.
-- Structured tool execution and conversation behavior remain compatible.
-- Diagnostic output exposes safe public messages without exposing internal diagnostic details.
-- Steps 5 and 6 commits are verified on the intended feature branch.
-- Known limitations remain accurately documented, including the absence of timeout enforcement and cancellation propagation.
-- No unmerged implementation is described as merged.
-
-### Test procedure
-
-1. Run `.\scripts\verify-release.ps1 -Clean`.
-2. Run the complete CTest suite.
-3. Perform appropriate manual smoke tests using the available local runtime.
-4. Inspect `git status`, branch tracking and recent commit history.
-5. Review and finalize the project documentation.
+- The pull request contains the intended Step 5 implementation, Step 6 regression tests and Step 7 verification documentation.
+- Clean Release and full CTest evidence are included.
+- Manual text-agent and voice-agent checks are documented.
+- No unsupported timeout, cancellation or Phase 1B permission claims are made.
+- The pull request is reviewed and merged only after the required approval.
 
 ### Guardrails
 
-Do not claim timeout/cancellation enforcement or Phase 1B permission controls. Do not claim the feature is merged until a PR is actually merged.
+Do not claim Steps 5–7 are merged until the pull request is actually merged.
 
 ## 7. Verification commands
 
